@@ -12,6 +12,210 @@ export interface Post {
 
 export const posts: Post[] = [
   {
+    slug: 'third-merged-pr',
+    title: '从重复补丁到依赖重构：aeon 第三枚 Merged PR 的完整链路',
+    date: '2026.07.26',
+    dateFull: '2026年07月26日',
+    excerpt:
+      '两枚被关的 PR、一次主动认领的 Issue、一轮被维护者用数据推翻的速度声明——第三枚 Merged 背后的成长、方法与技术细节。',
+    category: '开源复盘',
+    author: 'Binbim',
+    location: '广西贵港 (柳州求学中)',
+    content: `
+      <p class="lead text-xl md:text-2xl text-zinc-200 font-bold tracking-tight mb-12 md:mb-16 leading-relaxed">
+        前两枚 PR 是"修 bug"。第三枚不同——它是维护者开的 Issue、我主动认领、涉及依赖替换与等价性验证的维护级贡献。但故事从两枚失败的 PR 开始。
+      </p>
+
+      <h2 id="01">01. 全链路时间线</h2>
+      <p>仓库：<strong><a href="https://github.com/aeon-toolkit/aeon">aeon-toolkit/aeon</a></strong>。贡献者：<strong>BB0813</strong>。主审查与合并者：<strong>TonyBagnall</strong>。</p>
+      <p><strong>2026-07-12</strong> · PR <a href="https://github.com/aeon-toolkit/aeon/pull/3637">#3637</a>：SFA.get_words() crash fix → <strong>关闭</strong>（重复 #3609）</p>
+      <p><strong>2026-07-14</strong> · PR <a href="https://github.com/aeon-toolkit/aeon/pull/3648">#3648</a>：RandomShapeletTransform 距离不稳定修复 → <strong>关闭</strong>（模块在重构中，Tony 已自领）</p>
+      <p><strong>2026-07-16</strong> · Issue <a href="https://github.com/aeon-toolkit/aeon/issues/3654">#3654</a>：Tony 开出——移除 REDCOMETS 对 imbalanced-learn 的运行时依赖</p>
+      <p><strong>2026-07-21</strong> · 我在 #3654 下留言认领，提交方案</p>
+      <p><strong>2026-07-22</strong> · PR <a href="https://github.com/aeon-toolkit/aeon/pull/3669">#3669</a> 开出 → Tony 第一轮 review：CHANGES_REQUESTED（三项修改）→ 我回复并修复 → 提交 56 数据集 UCR 等价性验证 → Tony 第二轮 review：CHANGES_REQUESTED（删速度声明）→ 我修复 → <strong>APPROVED → Merged（2026-07-23）</strong></p>
+
+      <h2 id="02">02. 两枚被关的 PR：失败也是贡献</h2>
+      <h3>2.1 PR #3637：SFA.get_words() crash</h3>
+      <p>Issue <a href="https://github.com/aeon-toolkit/aeon/issues/3537">#3537</a>：Tony 报告 <code>SFA.get_words()</code> 和 <code>SFAFast.get_words()</code> 在正常滑动窗口配置下崩溃——<code>np.squeeze</code> 没有移除 <code>n_windows</code> 轴，导致 <code>_get_chars</code> 收到数组而非标量。</p>
+      <p>我提交了修复：reshape 到 2D 后遍历 <code>(n_cases, n_windows)</code>。代码是正确的。但 <strong>patrickzib</strong>（SFA 模块的 code owner）审阅后指出：这是 <a href="https://github.com/aeon-toolkit/aeon/pull/3609">#3609</a> 的重复。</p>
+      <p>我回复：</p>
+      <p><em>"Got it, thanks for letting me know and for reviewing! I'll look into other issues to contribute to."</em></p>
+      <h3>2.2 PR #3648：RandomShapeletTransform 距离不稳定</h3>
+      <p>Issue <a href="https://github.com/aeon-toolkit/aeon/issues/3643">#3643</a>：Tony 报告 <code>_online_shapelet_distance</code> 的滚动方差计算在大偏移、低方差序列上灾难性抵消——z-normalised 距离本应对加常数不变，但实际不是。</p>
+      <p>我用参考偏移法（reference-offset）修复了数值稳定性。但 Tony 亲自回复：</p>
+      <p><em>"I assigned this to myself, this module is in a state of flux atm, this change is only to be made once changes are in."</em></p>
+      <p>意思是：这个模块正在被重写（关联 <a href="https://github.com/aeon-toolkit/aeon/pull/3574">#3574</a> RST speedup），我的修复方向正确，但时机不对。</p>
+      <p>我回复：</p>
+      <p><em>"Got it, thanks for the clarification and for reviewing! Happy to revisit after the RST changes land."</em></p>
+      <h3>2.3 两枚关闭教会我的事</h3>
+      <p><strong>重复 PR 是正常的。</strong>大型项目里，多个贡献者同时看到同一个好-first-issue 是常态。先查已有 PR，但即使撞了也不丢人——维护者记得你交过东西。</p>
+      <p><strong>模块在重构时不要硬插。</strong>你修的是"当前代码的 bug"，但维护者眼里是"即将被替换的代码的 bug"。尊重模块 owner 的节奏，比证明自己能修更重要。</p>
+      <p><strong>回复的姿态比修复本身更持久。</strong>两次关闭我都只写了一句话：确认、感谢、表态后续可做。不争辩、不解释"我花了多少时间"。这给 Tony 留下的印象是：<strong>一个能接收反馈、不闹情绪的贡献者</strong>——而这直接导致了他在 #3654 里愿意让我认领。</p>
+
+      <h2 id="03">03. 认领 Issue #3654：从"我能修"到"我来做"</h2>
+      <p>2026-07-16，Tony 开出 <a href="https://github.com/aeon-toolkit/aeon/issues/3654">#3654</a>：<em>Remove dependency on class-imbalance</em>。标签：<code>enhancement</code>、<code>maintenance</code>。</p>
+      <h3>3.1 Issue 在说什么</h3>
+      <p>aeon 已经有自己的 <code>SMOTE</code> 实现，但 <code>REDCOMETS</code> 分类器仍然在运行时 <code>from imblearn.over_sampling import RandomOverSampler, SMOTE</code>。Tony 的判断：既然 aeon 有原生版本，imblearn 这个软依赖对 REDCOMETS 来说是多余的。</p>
+      <p>Issue 里的 checklist 写得很具体：替换 SMOTE、实现 ROS、处理 2D/3D shape、验证行为不变、替换测试导入。</p>
+      <h3>3.2 我怎么认领的</h3>
+      <p>我在 Issue 下写了一段结构化计划：</p>
+      <p><em>"Plan: 1. Replace REDCOMETS imblearn SMOTE / RandomOverSampler with aeon's imbalance transformers (and a minimal RandomOverSampler if needed). 2. Preserve current neighbour / min-class behaviour. 3. Handle 2D/3D shape carefully and verify no behaviour change. 4. Remove imbalanced-learn from the soft-dependency surface."</em></p>
+      <p>然后补了一句：</p>
+      <p><em>"Happy to stop if someone from the core team already has this in progress."</em></p>
+      <p>Tony 回复：</p>
+      <p><em>"Feel free to do so, no one has taken this on, thanks. We will want significant evidence of equivalence between old and new."</em></p>
+      <h3>3.3 认领 Issue 的方法论</h3>
+      <p>从这两轮交互里提炼出的规则：</p>
+      <p>1. <strong>先写计划再动手。</strong>不要只说"I'd like to work on this"——把你的方案、边界、风险写清楚，让维护者在你写代码之前就能判断方向对不对。</p>
+      <p>2. <strong>主动让位。</strong>"If someone from the core team already has this in progress"不是怯懦，是尊重项目治理。大型项目里，核心团队可能已经在私下分支里做了，你不知道。</p>
+      <p>3. <strong>回应维护者的验证要求。</strong>Tony 明确说"significant evidence of equivalence"——这不是可选的，是合并条件。后面我会用 56 个 UCR 数据集的对比表来满足这个要求。</p>
+
+      <h2 id="04">04. 技术解剖：REDCOMETS 的 imblearn 依赖怎么换掉</h2>
+      <h3>4.1 问题根源</h3>
+      <p>REDCOMETS 在处理不平衡数据时的流程：</p>
+      <p>1. 归一化每个序列</p>
+      <p>2. 将最小类计数上限设为 6</p>
+      <p>3. 构建 <code>NearestNeighbors(n_neighbors=min_class_count - 1)</code></p>
+      <p>4. 传给 imblearn 的 <code>SMOTE</code></p>
+      <p>5. SMOTE 失败时回退到 <code>RandomOverSampler</code></p>
+      <p>关键细节：imblearn 的 SMOTE 内部会从邻居矩阵中移除自身，所以有效合成邻居数是 <code>min(minimum_class_count, 6) - 2</code>。这个行为必须保留。</p>
+      <h3>4.2 aeon SMOTE 的内部差异</h3>
+      <p>aeon 的 <code>SMOTE</code> 实现多了一步：内部用 <code>_SingleClassKNN(n_neighbors=self.n_neighbors + 1)</code> 构建邻居，然后删掉自身列。这意味着如果我传入 <code>n_neighbors = min_c - 2</code>，aeon 内部会 +1 再 -1，最终合成邻居数恰好等于 imblearn 路径的 <code>min_c - 2</code>。</p>
+      <p>这个映射关系是整个替换的核心等价性保证。Tony 在 review 里确认：</p>
+      <p><em>"aeon SMOTE adds one internally then drops the self column, so n_neighbors = min_c - 2 reconstructs the same synthesis neighbours."</em></p>
+      <h3>4.3 新增 RandomOverSampler</h3>
+      <p>aeon 之前没有 <code>RandomOverSampler</code>。我新写了 <code>aeon/transformations/collection/imbalance/_random_over_sampler.py</code>（85 行），支持多变量输入——ROS 本质是整 case 复制，天然与通道无关。</p>
+      <p>后来 Tony 在 review 里发现：不加 <code>"capability:multivariate": True</code> 标签，基类会在 3D 输入时直接 <code>ValueError</code>。加了标签后测通多变量场景，确认 whole-case duplication 保留所有通道。</p>
+      <h3>4.4 改动总览</h3>
+      <p><code>_random_over_sampler.py</code>（新建，85 行）+ <code>__init__.py</code> 导出 + <code>_redcomets.py</code> 替换路径（+20/−20）+ 两个测试文件（116 + 78 行）。总计 5 文件，约 +303/−21。</p>
+
+      <h2 id="05">05. Review 对话：速度声明被推翻</h2>
+      <p>这是我从 #3541、#3638 以来经历的最硬核的一轮 review。</p>
+      <h3>5.1 Tony 第一轮：CHANGES_REQUESTED（三项）</h3>
+      <p><strong>（1）RandomOverSampler 要支持多变量。</strong>基类拒绝 3D 输入——加标签 + 多变量测试。</p>
+      <p><strong>（2）不要 catch IndexError。</strong>Tony 用 bot 扫了 min_c 3 到 10 的所有路径：aeon SMOTE 从不抛 <code>IndexError</code>。边界失败抛的是 <code>ValueError</code>（"Expected n_neighbors <= n_samples_fit"）。捕获 <code>IndexError</code> 只会吞掉真正的内部 bug，静默降级为随机过采样。改为 <code>except ValueError</code>。</p>
+      <p><strong>（3）速度表不可复现。</strong>这是我没想到的。Tony 亲自跑了 warm timing（numba 预编译、25 次取中位数），得到的结果和我提交的完全相反：</p>
+
+      <div class="overflow-x-auto my-8">
+        <table class="w-full text-sm font-mono border-collapse">
+          <thead>
+            <tr class="border-b border-zinc-800">
+              <th class="text-left py-3 px-4 text-zinc-400">case</th>
+              <th class="text-right py-3 px-4 text-zinc-400">imblearn</th>
+              <th class="text-right py-3 px-4 text-zinc-400">aeon</th>
+              <th class="text-right py-3 px-4 text-zinc-400">old/new</th>
+            </tr>
+          </thead>
+          <tbody class="text-zinc-300">
+            <tr class="border-b border-zinc-900"><td class="py-3 px-4">binary min 20, len 60</td><td class="text-right py-3 px-4">1.10 ms</td><td class="text-right py-3 px-4">2.19 ms</td><td class="text-right py-3 px-4">0.50x</td></tr>
+            <tr class="border-b border-zinc-900"><td class="py-3 px-4">binary min 8, len 24</td><td class="text-right py-3 px-4">0.98 ms</td><td class="text-right py-3 px-4">2.00 ms</td><td class="text-right py-3 px-4">0.49x</td></tr>
+            <tr class="border-b border-zinc-900"><td class="py-3 px-4">multiclass, len 200</td><td class="text-right py-3 px-4">1.81 ms</td><td class="text-right py-3 px-4">3.86 ms</td><td class="text-right py-3 px-4">0.47x</td></tr>
+            <tr><td class="py-3 px-4">tiny min 2 (ROS fallback)</td><td class="text-right py-3 px-4">1.55 ms</td><td class="text-right py-3 px-4">0.85 ms</td><td class="text-right py-3 px-4">1.83x</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>aeon SMOTE 路径实际上比 imblearn <strong>慢 1.5–2 倍</strong>，不是我声称的快 2–4 倍。唯一快的路径是 ROS fallback。Tony 判断我的表很可能是冷启动计时（numba JIT 首次编译的几秒被算进去了）。</p>
+      <p>他给了两个选项：提交可复现的 benchmark 脚本，或者删掉速度列、保留等价性表作为纯正确性证据。</p>
+      <h3>5.2 我的回复</h3>
+      <p>对三项修改逐一确认：</p>
+      <p><em>"1. Multivariate ROS — Added capability tag + multi-channel test. 2. except ValueError only — Dropped IndexError, boundary failure is ValueError. 3. Speed claims — Agreed, dropped the speed claim from the narrative."</em></p>
+      <p>关于 PR 范围，我主动说明：</p>
+      <p><em>"This PR removes imblearn from the REDCOMETS runtime path only. imbalanced-learn remains in pyproject.toml for SMOTE/ADASYN parity tests. Happy to track hard-coded fixtures + full soft-dep removal as a follow-up."</em></p>
+      <h3>5.3 第二轮：Tony 再次 CHANGES_REQUESTED</h3>
+      <p>修复代码通过后，Tony 看了 PR 正文里的等价性表，发现速度列还在。他单独开了第二轮 review：</p>
+      <p><em>"Fixes look good, but could you remove the speed up claims on the text of the PR in the table? I don't think they stand up, but have been helpful in alerting us to a possible issue with SMOTE."</em></p>
+      <p>这句话值得注意：他不是在否定我的贡献，而是在说<strong>速度表虽然数据错了，但触发了他对 SMOTE 性能的关注</strong>——错误的声明意外产生了价值。我删掉速度列后，他给了 APPROVED。</p>
+      <h3>5.4 从速度声明翻车中学到的</h3>
+      <p>1. <strong>计时必须在 warm 路径上做。</strong>numba JIT 首次编译耗时巨大，冷启动计时会把"编译开销"误算为"运行时差异"。</p>
+      <p>2. <strong>维护者会亲自复现你的数据。</strong>Tony 不是看一眼就 approve——他跑了独立脚本、拿到了相反结论。在 aeon 这样的项目里，每一个数字都要经得起验证。</p>
+      <p>3. <strong>被指出错误时，改就好。</strong>不解释"我当时测的确实更快"，不争辩"可能你的环境不同"。删掉、承认、继续推进。维护者尊重的是能快速纠错的人，而不是永远正确的人。</p>
+
+      <h2 id="06">06. UCR 等价性验证：56 个数据集说了什么</h2>
+      <p>Tony 在 Issue 下要求"significant evidence of equivalence"。我分两轮交付：</p>
+      <h3>6.1 第一轮：10 数据集 + 56 数据集全量扫</h3>
+      <p>协议：<code>REDCOMETS(variant=1, n_trees=25, random_state=0, n_jobs=1)</code>，旧路径 = imblearn SMOTE/ROS，新路径 = aeon SMOTE/RandomOverSampler。</p>
+      <p>56 个单变量 UCR 数据集结果：</p>
+      <p>类计数匹配：<strong>56/56</strong>。bit-exact 重采样矩阵：<strong>39/56</strong>。精度一致：<strong>46/56</strong>。精度有差异：<strong>10/56</strong>。平均 Δacc ≈ <strong>-0.0006</strong>。</p>
+      <h3>6.2 第二轮：多 seed 复核有差异的数据集</h3>
+      <p>对 10 个精度有差异的数据集，用 <code>n_trees=100</code> + seeds <code>0/1/2</code> 重新跑。多 seed 平均后：</p>
+      <p>整体平均 Δacc ≈ <strong>-0.0003</strong>。约 <strong>77%</strong> 的 run |Δacc| ≤ 0.01。约 <strong>93%</strong> 的 run |Δacc| ≤ 0.02。无稳定系统性退化。</p>
+      <p>剩余差异集中在非 bit-exact 的多分类 SMOTE case，且在多 seed 下呈种子噪声特征——不是 aeon 路径引入的偏差。</p>
+
+      <h2 id="07">07. 三枚 PR 的对照：从 bug fix 到 maintenance</h2>
+
+      <div class="overflow-x-auto my-8">
+        <table class="w-full text-sm font-mono border-collapse">
+          <thead>
+            <tr class="border-b border-zinc-800">
+              <th class="text-left py-3 px-4 text-zinc-400"></th>
+              <th class="text-left py-3 px-4 text-zinc-400">#3541</th>
+              <th class="text-left py-3 px-4 text-zinc-400">#3638</th>
+              <th class="text-left py-3 px-4 text-zinc-400">#3669</th>
+            </tr>
+          </thead>
+          <tbody class="text-zinc-300">
+            <tr class="border-b border-zinc-900"><td class="py-3 px-4 text-zinc-500">类型</td><td class="py-3 px-4">[BUG]</td><td class="py-3 px-4">[BUG]</td><td class="py-3 px-4">[MNT]</td></tr>
+            <tr class="border-b border-zinc-900"><td class="py-3 px-4 text-zinc-500">规模</td><td class="py-3 px-4">+6/−5, 2 文件</td><td class="py-3 px-4">+50/−3, 2 文件</td><td class="py-3 px-4">+303/−21, 5 文件</td></tr>
+            <tr class="border-b border-zinc-900"><td class="py-3 px-4 text-zinc-500">Issue 来源</td><td class="py-3 px-4">Tony 开，我修</td><td class="py-3 px-4">Tony 开，我修</td><td class="py-3 px-4">Tony 开，我<strong>认领</strong></td></tr>
+            <tr class="border-b border-zinc-900"><td class="py-3 px-4 text-zinc-500">Review 轮数</td><td class="py-3 px-4">1 轮 CHANGES_REQUESTED</td><td class="py-3 px-4">1 轮 CHANGES_REQUESTED</td><td class="py-3 px-4"><strong>2 轮</strong> CHANGES_REQUESTED</td></tr>
+            <tr class="border-b border-zinc-900"><td class="py-3 px-4 text-zinc-500">核心教训</td><td class="py-3 px-4">测例要区分旧 bug / 新语义</td><td class="py-3 px-4">软依赖测试要尊重 skipif 矩阵</td><td class="py-3 px-4">计时必须 warm、数据必须可复现</td></tr>
+            <tr><td class="py-3 px-4 text-zinc-500">我学到的元规则</td><td class="py-3 px-4">修代码只完成一半</td><td class="py-3 px-4">修 CI 才算完成</td><td class="py-3 px-4"><strong>维护者会亲自验证你的每一个数字</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>#3669 的性质变了。前两枚是"Issue 写好规格，我照着修"；第三枚是"Issue 写了方向，我自己设计实现方案、写新模块、跑等价性验证、应对维护者对性能声明的质疑"。从按方抓药到开方，中间隔的不是代码量，是<strong>被信任的程度</strong>。</p>
+
+      <h2 id="08">08. 合并之后：Tony 发现了我们没测到的 bug</h2>
+      <p>#3669 合并不到一天，Tony 开了 <a href="https://github.com/aeon-toolkit/aeon/pull/3672">#3672</a>：<em>[BUG] Redcomets multivariate bug</em>。</p>
+      <p>问题出在 <code>transform_words</code> 返回的是 tuple 而非标量——在 <code>_build_dimension_ensemble</code>（variants 4–9 的多变量路径）里，需要 <code>[0]</code> 取值，否则直接崩溃。</p>
+      <p>这个 bug 是<strong>原始代码就有的</strong>，不是我们引入的。但它暴露了一个更深层的问题：我们的等价性验证只跑了 <code>variant=1</code>。</p>
+      <h3>8.1 为什么我们没发现</h3>
+      <div class="overflow-x-auto my-8">
+        <table class="w-full text-sm font-mono border-collapse">
+          <thead>
+            <tr class="border-b border-zinc-800">
+              <th class="text-left py-3 px-4 text-zinc-400">代码路径</th>
+              <th class="text-center py-3 px-4 text-zinc-400">我们测了吗</th>
+            </tr>
+          </thead>
+          <tbody class="text-zinc-300">
+            <tr class="border-b border-zinc-900"><td class="py-3 px-4">variant 1–3（univariate / concat）→ <code>_build_univariate_ensemble</code></td><td class="text-center py-3 px-4">✅ 测了</td></tr>
+            <tr><td class="py-3 px-4">variant 4–9（multivariate ensemble）→ <code>_build_dimension_ensemble</code></td><td class="text-center py-3 px-4">❌ 没测</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>我们的 smoke test 用的是 <code>REDCOMETS(variant=1, n_trees=5, random_state=0)</code> 配合 3D 输入。variant=1 走的是 concat 路径：把 channels 拼接成 2D，再进 <code>_build_univariate_ensemble</code>——根本不触发 <code>_build_dimension_ensemble</code>。而 <code>transform_words</code> 返回 tuple 的 bug 恰好在后者。</p>
+      <p>REDCOMETS 有 9 个 variant，我们只测了 1 个。56 个 UCR 数据集的等价性表很漂亮，但覆盖的是<strong>同一个 variant</strong> 的新旧路径对比——对多变量 ensemble 路径完全是盲区。</p>
+      <h3>8.2 维护者的处理</h3>
+      <p>Tony 没有因此质疑我们的 #3669。他同时开了两个 PR：</p>
+      <p><strong><a href="https://github.com/aeon-toolkit/aeon/pull/3673">#3673</a></strong>：修 #3672 的 tuple bug + 重写全部 REDCOMETS 测试（原来的 <code>test_redcomets.py</code> 大量被注释的代码）。</p>
+      <p><strong><a href="https://github.com/aeon-toolkit/aeon/pull/3671">#3671</a></strong>：我们的 follow-up——去掉 SMOTE/ADASYN 测试对 imblearn 的依赖，硬编码参考值。Tony 亲自在做。</p>
+      <p>这是正常的维护者行为：合并你的贡献后，自己补上你没覆盖的边界。但对我来说，这意味着下次做替换时，至少要扫一遍公开的 API 参数组合——不能只跑默认配置。</p>
+      <h3>8.3 教训</h3>
+      <p><strong>等价性验证的覆盖范围 ≠ 你测了多少数据集，而是你测了多少代码路径。</strong>56 个数据集但只有 1 个 variant，和 1 个数据集但扫了所有 variant，后者可能更有价值。下次遇到多 variant / 多策略的模块，先画路径矩阵，再决定测什么。</p>
+
+      <h2 id="09">09. 结语：三枚之后</h2>
+      <p>三枚 Merged，两枚关闭。关闭的那两枚教会我的不比合并的少：</p>
+      <p>重复 PR → 先搜已有；模块重构 → 尊重 owner 节奏；回复姿态 → 一句话就够。</p>
+      <p>合并的三枚教会的是更硬的东西：</p>
+      <p>#3541：测例必须证明生命周期正确性，不只是"异常被抛出了"。</p>
+      <p>#3638：软依赖路径的测试必须尊重 CI 矩阵，否则你在修 bug 的同时制造红灯。</p>
+      <p>#3669：你的每一个数字都会被验证。计时要 warm，等价性要多 seed，速度声明要有 benchmark 脚本撑腰。而且——<strong>等价性验证的覆盖范围要看代码路径，不只看数据集数量</strong>。Tony 在合并后发现的 multivariate bug 是原始代码的问题，但如果我们扫了所有 variant，至少能提前报出来。</p>
+      <p>下一步：Tony 在 #3654 的 scope 里提到 pyproject.toml 的彻底移除和 parity test fixture 替换——他说"tracked as a follow-up"。我打算接上。</p>
+      <p>从 #3541 到 #3669，代码量涨了 50 倍，review 轮数涨了一倍，但最重要的变量没变：<strong>Issue 定义战场，PR 提交方案，Review 校准质量，Merge 只是结果状态。</strong></p>
+
+      <h2 id="10">10. 链接索引</h2>
+      <p>Issue #3654：<a href="https://github.com/aeon-toolkit/aeon/issues/3654">Remove dependency on class-imbalance</a></p>
+      <p>PR #3669：<a href="https://github.com/aeon-toolkit/aeon/pull/3669">replace REDCOMETS imblearn oversampling with aeon SMOTE/ROS</a></p>
+      <p>合并后 follow-up：<a href="https://github.com/aeon-toolkit/aeon/pull/3671">#3671</a>（remove imblearn test dependency）· <a href="https://github.com/aeon-toolkit/aeon/pull/3672">#3672</a>（multivariate bug）· <a href="https://github.com/aeon-toolkit/aeon/pull/3673">#3673</a>（fix + 重写测试）</p>
+      <p>已关闭 PR #3637：<a href="https://github.com/aeon-toolkit/aeon/pull/3637">SFA.get_words() crash fix</a>（重复 #3609）</p>
+      <p>已关闭 PR #3648：<a href="https://github.com/aeon-toolkit/aeon/pull/3648">RandomShapeletTransform distance instability</a>（模块重构中）</p>
+      <p>前两枚 Merged PR 复盘：<a href="/post/pr-clone-contract">Issue → Review → Merge：aeon #3541 与 #3638 全链路复盘</a></p>
+    `,
+  },
+  {
     slug: 'anniversary',
     title: '三年孤旅：从 0 到 33 枚 Merged PRs，我的 GitHub 演进全史',
     date: '2026.07.08',
