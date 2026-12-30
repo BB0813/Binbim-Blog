@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+  <title id="title">Binbim mark</title>
+  <desc id="desc">A geometric B monogram with a signal slash and a coral point.</desc>
+  <rect width="64" height="64" fill="#141719"/>
+  <path d="M19 13v38M19 13h13.5c7.6 0 11.6 2.8 11.6 8.1 0 4.5-3.1 7.2-8.2 8.1 6.5.7 10.2 3.9 10.2 9.4 0 6-4.8 9.4-13.5 9.4H19M29 16h3.1c4.3 0 6.6 1.7 6.6 5s-2.3 5.2-6.8 5.2H29M29 33h4.2c4.8 0 7.3 1.8 7.3 5.5s-2.5 5.7-7.4 5.7H29" fill="none" stroke="#F4F1EB" stroke-linecap="square" stroke-linejoin="miter" stroke-width="3.8"/>
+  <path d="M45 13l6 6" fill="none" stroke="#D9FF55" stroke-linecap="square" stroke-width="3.8"/>
+  <circle cx="47.5" cy="48" r="2.1" fill="#E85B42"/>
+</svg>
