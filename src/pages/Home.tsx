@@ -19,13 +19,13 @@ export default function Home() {
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75"></span>
               <span className="relative inline-flex rounded-full h-3 w-3 bg-accent"></span>
             </span>
-            准备迎接大学新征程
+            项目、文章与持续构建
           </div>
           <h1 className="text-5xl sm:text-6xl md:text-8xl font-bold tracking-tighter mb-12 leading-[0.9] text-white">
             Binbim<span className="text-accent">.</span>
           </h1>
           <p className="text-xl sm:text-2xl md:text-3xl text-zinc-400 max-w-3xl leading-relaxed mb-12 font-medium">
-            准计算机网络工程专业学生。全栈开发探索者，专注于 Python 自动化与现代 Web 架构。
+            AI 全栈开发工程师与计算机网络工程学生。持续做项目、写文章，也把复杂的问题整理成可以使用的工具。
           </p>
 
           <div className="flex flex-wrap gap-x-10 gap-y-6 text-zinc-300 font-mono text-base md:text-lg tracking-tight border-l-2 border-zinc-900 pl-8 py-2">

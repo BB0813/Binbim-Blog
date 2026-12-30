@@ -8,9 +8,9 @@
 ![Vite](https://img.shields.io/badge/Vite-5.0+-646CFF?style=for-the-badge&logo=vite)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4+-06B6D4?style=for-the-badge&logo=tailwindcss)
 
-**一个现代化、功能丰富的个人博客系统**
+**Binbim 的个人技术博客，使用 `blog.binbim.top` 提供访问**
 
-[🚀 在线演示](https://bb0813.github.io/Binbim-Blog/) | [📖 文档](./CONTENT_GUIDE.md) | [🔧 部署指南](./DEPLOY.md)
+[🚀 在线演示](https://blog.binbim.top/) | [📖 文档](./CONTENT_GUIDE.md) | [🔧 部署指南](./DEPLOY.md)
 
 </div>
 
@@ -793,7 +793,7 @@ npm run type-check
 - **邮箱**: binbim_promax@163.com
 - **GitHub**: [@BB0813](https://github.com/BB0813)
 - **Twitter**: [@Binbim_ProMax](https://x.com/Binbim_ProMax)
-- **博客**: [Binbim Blog](https://bb0813.github.io/Binbim-Blog/)
+- **博客**: [Binbim Blog](https://blog.binbim.top/)
 
 ---
 

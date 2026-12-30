@@ -12,6 +12,49 @@ export interface Post {
 
 export const posts: Post[] = [
   {
+    slug: 'homepage-rebuild-2026',
+    title: '把个人主页做成作品档案：Binbim Home 的一次重写',
+    date: '2026.12.30',
+    dateFull: '2026年12月30日',
+    excerpt:
+      '我把个人主页从一套模板化的展示页，重新整理成一个更像自己的作品档案：明确的入口、可解释的项目、一个能长期使用的个人标志。',
+    category: '个人站重构',
+    author: 'Binbim',
+    location: '广西贵港 (柳州求学中)',
+    content: `
+      <p class="lead text-xl md:text-2xl text-zinc-200 font-bold tracking-tight mb-12 md:mb-16 leading-relaxed">
+        个人主页不应该只是把头像、按钮和几个卡片放在一起。它更像一份公开的工作档案：别人打开它之后，应该能很快知道我在做什么、做过什么，以及应该从哪里继续了解。
+      </p>
+
+      <h2 id="01">01. 先处理入口，而不是先堆内容</h2>
+      <p>旧主页里有一套独立的文章列表和文章详情页。随着写作内容集中到 <a href="https://blog.binbim.top/">blog.binbim.top</a>，主页再维护一份重复的文章索引只会把入口变复杂。</p>
+      <p>这次重写把主页的文章入口收敛为 Blog。主页负责介绍我和我的作品，Blog 负责长文、复盘和持续写作。两个页面各自承担清楚的任务，访问路径也更容易记。</p>
+
+      <h2 id="02">02. 从模板感退一步</h2>
+      <p>我不想再用一组大圆角、渐变背景和堆叠卡片来定义自己的页面。它们很容易做出“看起来完成了”的效果，却很难留下个人印象。</p>
+      <p>新的页面改用纸张底色、黑色结构线、珊瑚红和荧光黄作为少量强调。标题、数字、分隔线和留白负责建立节奏，项目图片只在需要说明项目时出现。</p>
+      <p>这套视觉的重点不是装饰，而是让页面像一份可以慢慢阅读的个人档案。导航、项目、能力、友链和联系方式都放在同一条叙事线上。</p>
+
+      <h2 id="03">03. 一个更像自己的标志</h2>
+      <p>原来的字母方块足够简洁，但也很容易和其他个人主页混在一起。这次我保留了“黑色方块 + B”这个识别基础，再加入一条荧光黄斜线和一个珊瑚红圆点。</p>
+      <p>斜线像信号，也像一次正在发生的连接；圆点是一个很小的签名。它们不会抢过名字，却能让 favicon、导航 Logo 和页脚拥有同一套视觉记忆。</p>
+      <p>我更希望标志可以被缩小到浏览器标签页里仍然成立，而不是只能在一张大海报上好看。</p>
+
+      <h2 id="04">04. 项目区先回到可解释</h2>
+      <p>项目列表不能只看名字数量。一个好的作品集项目，至少要能回答三个问题：它解决了什么问题，我在其中做了什么，别人还能在哪里继续查看。</p>
+      <p>所以主页先保留原有项目资料，减少没有上下文的新增项目。GitHub 上的仓库会先进入候选池，再按项目状态、技术方向和作品集叙事筛选。展示位应该留给能够代表当前阶段的项目，而不是把仓库列表原样搬上来。</p>
+      <p>这个过程也会让项目内容更容易维护。项目名称、分类、描述、技术标签和链接都应该是可以单独增删改查的数据，而不是散落在页面结构里的临时文字。</p>
+
+      <h2 id="05">05. 一页主页的边界</h2>
+      <p>主页需要有个性，但不需要承担所有事情。它不负责长篇技术细节，不负责完整的项目文档，也不负责把每一个实验都包装成正式产品。</p>
+      <p>这些内容应该回到合适的位置：长文放在 Blog，代码和版本放在 GitHub，演示地址放在项目链接，主页只负责给出清晰的入口和足够准确的第一印象。</p>
+
+      <h2 id="06">06. 下一步</h2>
+      <p>接下来我会继续整理 GitHub 项目，把真正值得展示的仓库放进主页，并把每个项目的描述改成基于实际功能的短说明。</p>
+      <p>主页的重写到这里不是结束。一个个人站真正有价值的部分，来自它之后持续发生的更新：新的项目、新的文章、新的失败复盘，以及对旧内容诚实的删改。</p>
+    `,
+  },
+  {
     slug: 'third-merged-pr',
     title: '从重复补丁到依赖重构：aeon 第三枚 Merged PR 的完整链路',
     date: '2026.07.26',
@@ -560,14 +603,14 @@ export const posts: Post[] = [
       <h2 id="01">01. 仓库是什么</h2>
       <p>项目名：<strong>Binbim-Blog</strong>。技术栈：<strong>React 18 + TypeScript + Vite + Tailwind + Motion + React Router</strong>。</p>
       <p>README 里可能还残留“大而全个人博客系统”的历史描述；以当前代码为准时，运行时只有：</p>
-      <p>首页列表；文章详情；深色长文排版；GitHub Pages 子路径部署配置。</p>
+      <p>首页列表；文章详情；深色长文排版；GitHub Pages 自定义域名部署。</p>
       <p>作者 GitHub：<strong>BB0813</strong>。在线形态服务于个人写作，而不是多用户内容平台。</p>
 
       <h2 id="02">02. 路由</h2>
       <p><code>src/App.tsx</code> 注册两条路由：</p>
       <p><code>/</code> → <code>Home</code></p>
       <p><code>/post/:slug</code> → <code>Post</code></p>
-      <p><code>basename</code> 取自 <code>import.meta.env.BASE_URL</code>（构建时由 Vite 的 <code>base</code> 注入）。当前 <code>vite.config.ts</code> 里是 <code>base: '/Binbim-Blog/'</code>，以匹配 GitHub Pages 项目站路径。</p>
+      <p><code>basename</code> 取自 <code>import.meta.env.BASE_URL</code>（构建时由 Vite 的 <code>base</code> 注入）。当前 <code>vite.config.ts</code> 使用根路径 <code>base: '/'</code>，以匹配 <code>blog.binbim.top</code> 自定义域名。</p>
 
       <h2 id="03">03. 文章数据层</h2>
       <p>文件：<code>src/data/posts.ts</code>。</p>

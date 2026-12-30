@@ -2,7 +2,7 @@
 
 ## 项目概述
 
-个人极简长文博客，React 18 + Vite + TypeScript + Tailwind CSS + Motion。文章数据硬编码在 TypeScript 文件中，无 CMS、无 Markdown 构建管线、无后端。部署目标：GitHub Pages（子路径 `/Binbim-Blog/`）。
+个人极简长文博客，React 18 + Vite + TypeScript + Tailwind CSS + Motion。文章数据硬编码在 TypeScript 文件中，无 CMS、无 Markdown 构建管线、无后端。部署目标：GitHub Pages 自定义域名 `blog.binbim.top`。
 
 **作者**：Binbim（GitHub: [BB0813](https://github.com/BB0813)）
 **身份**：柳州城市职业学院，计算机网络工程专业，2026 年入学。籍贯广西贵港。
@@ -10,7 +10,7 @@
 ## 技术栈
 
 - React 18 + TypeScript
-- Vite（`base: '/Binbim-Blog/'`）
+- Vite（`base: '/'`，自定义域名 `blog.binbim.top`）
 - Tailwind CSS 3（手动实现 `.prose-custom` 排版，不依赖 `@tailwindcss/typography` 插件）
 - Motion（入场动画）
 - React Router 7（两条路由：`/` 和 `/post/:slug`）
@@ -52,6 +52,7 @@ npm run format       # prettier
 
 | slug | 标题 | 分类 |
 |---|---|---|
+| `homepage-rebuild-2026` | 把个人主页做成作品档案：Binbim Home 的一次重写 | 个人站重构 |
 | `third-merged-pr` | 从重复补丁到依赖重构：aeon 第三枚 Merged PR 的完整链路 | 开源复盘 |
 | `anniversary` | 三年孤旅：从 0 到 33 枚 Merged PRs，我的 GitHub 演进全史 | 深度复盘 |
 | `pr-clone-contract` | Issue → Review → Merge：aeon #3541 与 #3638 全链路复盘 | 开源复盘 |
